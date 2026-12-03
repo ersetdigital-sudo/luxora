@@ -404,7 +404,7 @@ async function loadStore() {
       const extra = prods.filter(d => d.kind === kind && d.service_id === svc.id && !known.has(d.pid)).map(d => ({ id: d.pid, name: d.name, price: d.price, tag: '', was: 0 }));
       const kept = svc.products.concat(extra).filter(p => { const d = map.get(kind + '/' + svc.id + '/' + p.id); if (d) p.price = d.price; return !d || d.active; });
       // a service with every product switched off keeps its list; the server still refuses those orders
-      if (kept.length) svc.products = kept;
+      if (kept.length) svc.products = extra.length ? kept.sort((x, y) => x.price - y.price) : kept;
     }
     for (const { key, value } of sets) { if (key === 'qris_url') QRIS_URL = value; else if (value && (key === 'whatsapp' || key === 'email')) SITE[key] = value; }
   } catch (e) { console.error(e); }
