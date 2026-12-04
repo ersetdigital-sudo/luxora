@@ -636,26 +636,6 @@ function glyphTile(svc) {
   return `<span class="gl"><svg viewBox="-24 -24 48 48" aria-hidden="true">${GLYPHS[GLYPH_OF[svc.id] || 'coin']}</svg></span>`;
 }
 
-/* Hero: dompet berisi kartu layanan. Datar, garis tebal. */
-function heroCards() {
-  const K = '#101B33', G = '#2A4A8A', A = '#F2B83D', Y = '#FFF0C7';
-  const card = (x, y, r, fill, ink, small, name, d) => `<g transform="translate(${x} ${y}) rotate(${r})"><g class="kbob" style="animation-delay:${d}s"><rect width="300" height="170" rx="26" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="24" y="44" font-family="Poppins,sans-serif" font-weight="800" font-size="27" fill="${ink}">${name}</text><text x="276" y="42" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text></g></g>`;
-  const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
-  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi dompet berisi kartu diamond game, token PLN, pulsa, dan saldo e-wallet">
-    <ellipse cx="280" cy="570" rx="220" ry="14" fill="${K}" opacity=".12"/>
-    ${card(112, 66, -4, K, Y, 'Game', 'Diamond', 0)}
-    ${card(146, 136, 3, '#fff', K, 'Listrik', 'Token PLN', -1.5)}
-    ${card(120, 210, -2, A, K, 'Nomor HP', 'Pulsa', -3)}
-    <path d="M62 312Q62 282 92 282H468Q498 282 498 312V516Q498 552 462 552H98Q62 552 62 516Z" fill="${G}" stroke="${K}" stroke-width="7"/>
-    <path d="M92 318H468" stroke="${Y}" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>
-    <text x="100" y="470" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="18" fill="${Y}">Saldo</text>
-    <text x="100" y="510" font-family="Poppins,sans-serif" font-weight="800" font-size="34" fill="#fff">E-Wallet</text>
-    <path d="M370 374H510V468H370Q336 468 336 421Q336 374 370 374Z" fill="${A}" stroke="${K}" stroke-width="6"/><circle cx="384" cy="421" r="15" fill="${K}"/>
-    ${sticker(64, 190, A, -1, `<path d="M4 -22L-14 3H-2L-6 22L14 -5H2Z" fill="${K}"/>`)}
-    <g transform="translate(496 84)"><g class="kspin"><circle r="38" fill="${K}"/><path d="M0 -23Q3 -3 23 0Q3 3 0 23Q-3 3 -23 0Q-3 -3 0 -23Z" fill="${A}"/></g></g>
-  </svg>`;
-}
-
 function secHead(title, sub, id) { return `<header class="k-sh"><h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`; }
 
 function PageHome(view) {
@@ -671,14 +651,17 @@ function PageHome(view) {
 
   view.innerHTML = `
 
-  <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
-    <div class="k-hero__txt">
-      <p class="k-pill">Dompet digital</p>
-      <h1 id="h1">Dompet siap, <span class="k-hl">isi apa saja</span> tinggal pilih.</h1>
-      <p class="k-sub">Saldo e-wallet, pulsa, kuota, token listrik, dan item game. Total tampil dulu, baru kamu bayar.</p>
-      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
+  <section class="lxh" aria-labelledby="h1"><div class="lxh__box">
+    <div class="lxh__txt">
+      <p class="lxh__pill">Transaksi Digital Lebih Mudah</p>
+      <h1 id="h1">Top Up, Bayar Tagihan, dan Isi Ulang Pertama di <span>Luxora Teknologi.</span></h1>
+      <p class="lxh__sub">Lengkapi kebutuhan digital kamu, mulai dari game, pulsa, paket data, token listrik, hingga e-wallet. Proses cepat, aman, dan harga transparan.</p>
+      <div class="lxh__cta"><a class="lxh__btn lxh__btn--main" href="/topup">Mulai Transaksi Sekarang ${ui('arrow', 18)}</a><a class="lxh__btn" href="/isi-ulang">Lihat Semua Layanan</a></div>
+      <ul class="lxh__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Proses Instan</b>Hitungan detik</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><b>Aman &amp; Terpercaya</b>Transaksi terjamin</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 7z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg><span><b>Harga Transparan</b>Tanpa biaya tersembunyi</span></li></ul>
     </div>
-    <div class="k-hero__vis">${heroCards()}</div>
+    <img class="lxh__full" src="/hero/full.webp" alt="Top up, bayar tagihan, dan isi ulang di Luxora Teknologi. Proses instan, aman dan terpercaya, harga transparan." width="1600" height="531">
+    <a class="lxh__hot lxh__hot--1" href="/topup" aria-label="Mulai Transaksi Sekarang"></a><a class="lxh__hot lxh__hot--2" href="/isi-ulang" aria-label="Lihat Semua Layanan"></a>
+    <img class="lxh__art" src="/hero/art.webp" alt="Papan layanan: top up game, pulsa dan paket data, token PLN, e-wallet, bayar tagihan, dan layanan lainnya" width="885" height="531">
   </div></section>
 
   <section class="wrap k-sec" aria-labelledby="h-srv">${secHead('Layanan yang tersedia', 'Produk digital yang bisa dipesan, dikelompokkan menurut jenisnya.', 'h-srv')}<div class="kat">${[['Isi ulang', 'Dibayar di muka', PPOB.filter(x => !x.postpaid)], ['Tagihan', 'Pembayaran bulanan', PPOB.filter(x => x.postpaid)], ['Game', GAMES.length + ' judul', null]].map(g => `<div class="kat__col"><header><h3>${g[0]}</h3><small>${g[1]}</small></header><ul>${(g[2] || GAMES.slice(0, 5)).map(x => `<li><a href="${Catalog.href(x)}"><span class="kat__i">${x.kind === 'game' ? ui('game', 20) : ppobIcon(x.icon)}</span><span class="kat__t"><b>${esc(x.short || x.name)}</b><small>${x.postpaid ? 'Segera tersedia' : 'Mulai ' + rp(minPrice(x))}</small></span>${ui('chevR', 16)}</a></li>`).join('')}</ul>${g[2] ? '' : `<a class="kat__all" href="/topup">Lihat semua game</a>`}</div>`).join('')}</div></section>
